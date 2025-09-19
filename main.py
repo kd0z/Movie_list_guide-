@@ -1,48 +1,86 @@
+# Kogee Dozier
+# CIS261
+# Movie Guide Part 1
+
+def display_menu():
+    """
+    Function to display the heading and menu choices
+    """
+    print("The Movie List program")
+    print()
+    print("COMMAND MENU")
+    print("list - List all movies")
+    print("add  - Add a movie")
+    print("del  - Delete a movie")
+    print("exit - Exit program")
+    print()
 
 
-#KogeeDozier
-#CIS261
-#Guessing Game
-import random
+def create_movie_list():
+    """
+    Function to prepopulate a list with movie titles
+    Minimum of three titles must be in the original list
+    """
+    return ["The Godfather", "Inception", "The Matrix"]
 
 
-def guessing_game():
+def display_movies(movie_list):
+    """
+    Function to display all titles in the list
+    """
+    for i, movie in enumerate(movie_list, start=1):
+        print(f"{i}. {movie}")
+    print()
+
+
+def add_movie(movie_list):
+    """
+    Function to add a title to the list
+    """
+    movie = input("Name: ")
+    movie_list.append(movie)
+    print(f"{movie} was added.\n")
+    display_movies(movie_list)
+
+
+def delete_movie(movie_list):
+    """
+    Function to delete a title from the list
+    """
+    try:
+        number = int(input("Number: "))
+        if 1 <= number <= len(movie_list):
+            removed = movie_list.pop(number - 1)
+            print(f"{removed} was deleted.\n")
+            display_movies(movie_list)
+        else:
+            print("Invalid movie number.\n")
+    except ValueError:
+        print("Invalid input. Please enter a number.\n")
+
+
+def main():
+    """
+    Main program function
+    """
+    display_menu()
+    movies = create_movie_list()
+
     while True:
-        try:
-            limit = int(
-                input("Enter the maximum number for the guessing range: "))
-            if limit < 1:
-                print("Please enter a number greater than 0.")
-                continue
-        except ValueError:
-            print("Invalid input. Please enter a number.")
-            continue
-
-        number_to_guess = random.randint(1, limit)
-        print(
-            f"I have chosen a number between 1 and {limit}. Can you guess it?")
-
-        while True:
-            try:
-                guess = int(input("Enter your guess: "))
-            except ValueError:
-                print("Invalid input. Please enter a number.")
-                continue
-
-            if guess < number_to_guess:
-                print("Too low! Try again.")
-            elif guess > number_to_guess:
-                print("Too high! Try again.")
-            else:
-                print(f"Congratulations! {guess} is the correct number!")
-                break
-
-        play_again = input(
-            "Would you like to play again? (y/n): ").strip().lower()
-        if play_again != 'y':
-            print("Thanks for playing! Goodbye.")
+        command = input("Command: ").lower()
+        if command == "list":
+            display_movies(movies)
+        elif command == "add":
+            add_movie(movies)
+        elif command == "del":
+            delete_movie(movies)
+        elif command == "exit":
+            print("Bye!")
             break
+        else:
+            print("Not a valid command. Please try again.\n")
 
 
 if __name__ == "__main__":
-    guessing_game()
+    main()
+
